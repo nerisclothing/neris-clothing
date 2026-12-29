@@ -130,8 +130,7 @@ footer p,footer a{color:#aaa;line-height:1.9;font-size:14px;display:block;cursor
 @media(max-width:980px){.menu{display:none}.hero{grid-template-columns:1fr}.grid,.twinkle-grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:1fr}.features-inner{grid-template-columns:repeat(2,1fr)}.footer-inner{grid-template-columns:1fr 1fr}.modal-box{grid-template-columns:1fr}}
 @media(max-width:560px){.header-search{order:3;flex-basis:100%;max-width:none}.section{padding:66px 18px}.section-head{display:block}.features-inner,.footer-inner{grid-template-columns:1fr}.hero-copy{padding:58px 22px}}
 </style>
-</head>
-<body data-hero-motion="zoom" data-text-motion="fade-up">
+</head><body data-hero-motion="zoom" data-text-motion="fade-up">
 <canvas id="effect"></canvas>
 <div id="mainSite">
 <div class="topbar" id="topbar">Islandwide delivery • Cash on delivery</div>
@@ -162,4 +161,328 @@ footer p,footer a{color:#aaa;line-height:1.9;font-size:14px;display:block;cursor
 <div class="hero-media" id="heroMedia"></div>
 </section>
 <section class="section" id="categories">
-<div class="section-head"><h2>Shop by category</h2><p id="categoryText">Collections for
+<div class="section-head"><h2>Shop by category</h2><p id="categoryText">Collections for every age and occasion.</p></div>
+<div class="categories">
+<article class="category" onclick="filterCat('men')"><img id="menImage"><div><small>Collection 01</small><h3>Men</h3><span>Shop Now →</span></div></article>
+<article class="category" onclick="filterCat('women')"><img id="womenImage"><div><small>Collection 02</small><h3>Women</h3><span>Shop Now →</span></div></article>
+<article class="category" onclick="openTwinkle()"><img id="kidsImage"><div><small>Collection 03</small><h3>✨ Twinkle</h3><span>Enter Kids World →</span></div></article>
+</div></section>
+<section class="section" id="shop" style="padding-top:20px">
+<div class="section-head"><h2 id="shopTitle">Latest arrivals</h2><p>Select your size and add it to your bag.</p></div>
+<div class="shop-tools">
+<div class="filters">
+<button class="filter active" data-filter="all" onclick="filterCat('all',false)">All</button>
+<button class="filter" data-filter="men" onclick="filterCat('men',false)">Men</button>
+<button class="filter" data-filter="women" onclick="filterCat('women',false)">Women</button>
+<button class="filter" onclick="openTwinkle()">✨ Twinkle Kids →</button>
+</div>
+<div class="tools">
+<input id="search" placeholder="Search products..." oninput="syncSearch(this.value,true)">
+<select id="sort" onchange="render()">
+<option value="new">Sort: Featured</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+</select></div></div>
+<div class="grid" id="products"></div>
+</section>
+<section class="features"><div class="features-inner">
+<div class="feature"><b>Islandwide Delivery</b><p id="deliveryText">Fast delivery anywhere in Sri Lanka.</p></div>
+<div class="feature"><b>Cash on Delivery</b><p>Pay when your order arrives.</p></div>
+<div class="feature"><b>Quality Checked</b><p>Every item is checked before dispatch.</p></div>
+<div class="feature"><b>Easy Ordering</b><p>Order through WhatsApp.</p></div>
+</div></section>
+<footer><div class="footer-inner">
+<div><a class="logo" style="color:#fff">neris<span>.</span><small style="color:#aaa">CLOTHING</small></a>
+<p id="footerAbout" style="margin-top:20px">Premium everyday fashion for the whole family.</p></div>
+<div><h4>Shop</h4><a onclick="filterCat('men')">Men</a><a onclick="filterCat('women')">Women</a><a onclick="openTwinkle()">Twinkle Kids</a></div>
+<div><h4>Contact</h4><p>WhatsApp<br><span id="phoneText">+94 74 351 0146</span></p>
+<p>Email<br><span id="emailText">hello@nerisclothing.lk</span></p><p id="addressText">Sri Lanka</p></div>
+</div><div class="copyright" id="footerText">© 2026 NERIS Clothing. All rights reserved.</div></footer>
+</div>
+<div id="twinkleWorld">
+<div class="twinkle-nav">
+<button class="back-btn" onclick="closeTwinkle()">← Back to NERIS</button>
+<div class="twinkle-logo"><b>✨ Twinkle ✨</b><small>by NERIS Clothing</small></div>
+<button class="back-btn" onclick="toggleCart(true)">🛍 Bag <span id="twinkleCartCount">0</span></button>
+</div>
+<section class="twinkle-hero">
+<h1 id="kidsTitle">Welcome to the Twinkle World! 🌈</h1>
+<p id="kidsText">Soft, colourful and comfy clothes for little stars.</p>
+</section>
+<div class="twinkle-search"><input id="kidSearch" placeholder="Search kids clothes..." oninput="renderKids()"></div>
+<div class="age-filters">
+<button class="age-btn active" data-age="all" onclick="filterAge('all')">🌟 All Ages</button>
+<button class="age-btn" data-age="baby" onclick="filterAge('baby')">👶 Baby 0–2</button>
+<button class="age-btn" data-age="toddler" onclick="filterAge('toddler')">🧸 Toddler 3–5</button>
+<button class="age-btn" data-age="junior" onclick="filterAge('junior')">🚀 Junior 6–12</button>
+</div>
+<div class="twinkle-grid" id="kidProducts"></div>
+</div>
+<div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
+<aside class="drawer" id="cartDrawer">
+<div class="drawer-head"><h2>Your Bag</h2><button class="close" onclick="toggleCart(false)">✕</button></div>
+<div id="cartItems"></div>
+<div class="total"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
+<button class="btn" style="width:100%" onclick="checkout()">Checkout via WhatsApp →</button>
+</aside>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="modal-box">
+<div class="modal-media"><img id="modalImg"><div class="thumbs" id="modalThumbs"></div></div>
+<div class="modal-copy">
+<button class="close" style="position:absolute;top:18px;right:18px" onclick="closeModal()">✕</button>
+<small id="modalCategory" style="color:var(--theme);font-weight:700;letter-spacing:.22em;text-transform:uppercase"></small>
+<h2 id="modalTitle"></h2>
+<div class="price" id="modalPrice" style="font-size:22px"></div>
+<p id="modalDesc">Premium quality with a comfortable modern fit.</p>
+<b>Select Size</b><div class="sizes" id="modalSizes"></div>
+<button class="btn" id="modalAdd" style="width:100%">Add to Bag</button>
+<p>✓ Cash on Delivery &nbsp; ✓ Islandwide Delivery</p>
+</div></div></div>
+<div id="toast"></div><script>
+const SHEET_ID = "1JDB5AuUfQhstmhmxO8mNYSgE4bxK8Gi33cYP277xgFA";
+let S={topbarText:"Islandwide delivery • Cash on delivery",
+marqueeText:"New Collection • Islandwide Delivery • Cash on Delivery",
+heroEyebrow:"New Season Collection",heroTitle:"Style for every moment.",
+heroText:"Premium fashion for men and women, plus Twinkle for kids.",
+heroButton:"Shop Collection →",
+heroImage1:"https://images.unsplash.com/photo-1445205170230-053b83016050?w=1400",
+heroImage2:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400",
+heroImage3:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400",
+menImage:"https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1000",
+womenImage:"https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=1000",
+kidsImage:"https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=1000",
+themeColor:"#b3001b",backgroundColor:"#f6f1ea",effect:"snow",motion:"ON",
+motionSpeed:"normal",heroMotion:"zoom",textMotion:"fade-up",
+whatsapp:"94743510146",phone:"+94 74 351 0146",email:"hello@nerisclothing.lk",
+address:"Sri Lanka",footerText:"© 2026 NERIS Clothing. All rights reserved.",
+kidsTitle:"Welcome to the Twinkle World! 🌈",
+kidsText:"Soft, colourful and comfy clothes for little stars."};
+let items=[],kidItems=[];
+let currentCat="all",currentAge="all",cart=[],wishlist=new Set(),selectedSize={};
+const money=n=>"Rs. "+Number(n||0).toLocaleString("en-LK");
+const $=id=>document.getElementById(id);
+async function fetchSheet(tab){
+  const r=await fetch(`https://opensheet.elk.sh/${SHEET_ID}/${tab}`);
+  if(!r.ok)throw new Error(tab);
+  return r.json();
+}
+function mapProduct(r){
+  const images=[r.image1,r.image2,r.image3,r.image4,r.image5].filter(Boolean);
+  return{category:(r.category||"").toLowerCase().trim(),name:r.name||"",
+  price:Number(r.price)||0,oldPrice:Number(r.oldPrice)||0,
+  image1:images[0]||"",image2:images[1]||images[0]||"",images:images,
+  badge:r.badge||"",description:r.description||"",
+  sizes:(r.sizes||"S,M,L,XL").split(",").map(s=>s.trim()).filter(Boolean)};
+}
+async function loadSheet(){
+  try{
+    const settings=await fetchSheet("Settings");
+    settings.forEach(r=>{if(r.key&&r.value)S[r.key.trim()]=r.value});
+    items=(await fetchSheet("Products")).map(mapProduct).filter(x=>x.name);
+    kidItems=(await fetchSheet("Kids")).map(mapProduct).filter(x=>x.name);
+  }catch(e){console.log("Sheet load error",e)}
+  applySettings();render();renderKids();updateCart();
+}
+function setText(id,key){if(S[key])$(id).textContent=S[key]}
+function applySettings(){
+  document.documentElement.style.setProperty("--theme",S.themeColor||"#b3001b");
+  document.documentElement.style.setProperty("--bg",S.backgroundColor||"#f6f1ea");
+  const speed={slow:.55,normal:1,fast:1.8}[(S.motionSpeed||"normal").toLowerCase().trim()]||1;
+  document.documentElement.style.setProperty("--speed",speed);
+  document.body.classList.toggle("motion-off",(S.motion||"ON").toUpperCase().trim()==="OFF");
+  document.body.dataset.heroMotion=(S.heroMotion||"zoom").toLowerCase().trim().replace(/\s+/g,"-");
+  document.body.dataset.textMotion=(S.textMotion||"fade-up").toLowerCase().trim().replace(/\s+/g,"-");
+  setText("topbar","topbarText");setText("heroEyebrow","heroEyebrow");
+  setText("heroTitle","heroTitle");setText("heroText","heroText");
+  setText("heroButton","heroButton");setText("phoneText","phone");
+  setText("emailText","email");setText("addressText","address");
+  setText("footerText","footerText");setText("kidsTitle","kidsTitle");
+  setText("kidsText","kidsText");
+  if(S.footerAbout)setText("footerAbout","footerAbout");
+  if(S.categoryText)setText("categoryText","categoryText");
+  if(S.deliveryText)setText("deliveryText","deliveryText");
+  if(S.siteTitle)document.title=S.siteTitle;
+  $("menImage").src=S.menImage;$("womenImage").src=S.womenImage;$("kidsImage").src=S.kidsImage;
+  const heroImgs=[S.heroImage1,S.heroImage2,S.heroImage3,S.heroImage4,S.heroImage5].filter(Boolean);
+  $("heroMedia").innerHTML=heroImgs.map((src,i)=>`<img class="${i===0?"active":""}" src="${src}">`).join("");
+  startHero();
+  const marquee=(S.marqueeText||"").trim();
+  $("marqueeBox").style.display=marquee?"block":"none";
+  const track=marquee.split("•").map(t=>`<span>${t.trim()}</span>`).join("");
+  $("marquee").innerHTML=track+track;
+  startEffect((S.effect||"none").toLowerCase().trim(),(S.motion||"ON").toUpperCase().trim()!=="OFF",speed);
+}
+let heroTimer;
+function startHero(){
+  clearInterval(heroTimer);let i=0;
+  heroTimer=setInterval(()=>{
+    const slides=document.querySelectorAll("#heroMedia img");
+    if(slides.length<2)return;
+    slides[i].classList.remove("active");i=(i+1)%slides.length;slides[i].classList.add("active");
+  },5000);
+}
+function syncSearch(v,fromShop=false){
+  if(fromShop)$("headerSearch").value=v;else $("search").value=v;
+  render();
+}
+function render(){
+  const q=$("search").value.toLowerCase(),sort=$("sort").value;
+  let list=items.map((x,i)=>({x,i})).filter(o=>
+    (currentCat==="all"||o.x.category===currentCat)&&
+    (o.x.name+" "+o.x.category).toLowerCase().includes(q));
+  if(sort==="low")list.sort((a,b)=>a.x.price-b.x.price);
+  if(sort==="high")list.sort((a,b)=>b.x.price-a.x.price);
+  $("products").innerHTML=list.length?list.map((o,n)=>{
+    const x=o.x,i=o.i,sel=selectedSize["a"+i]||x.sizes[1]||x.sizes[0];
+    return `<article class="card" style="animation-delay:${n*.06}s">
+    <div class="product-media" onclick="openModal(${i})">
+    <img class="front" src="${x.image1}"><img class="back" src="${x.image2}">
+    ${x.badge?`<span class="badge">${x.badge}</span>`:""}
+    <button class="heart ${wishlist.has(i)?"loved":""}" onclick="event.stopPropagation();toggleWish(${i},this)">♡</button>
+    </div><div class="product-info">
+    <small>${x.category} Collection</small><h3>${x.name}</h3>
+    <div class="price">${money(x.price)}${x.oldPrice?`<span class="old">${money(x.oldPrice)}</span>`:""}</div>
+    <div class="sizes">${x.sizes.map(s=>`<button class="size ${sel===s?"active":""}" onclick="chooseSize('a${i}','${s}',this)">${s}</button>`).join("")}</div>
+    <button class="add" onclick="addCart('adult',${i})">Add to Bag</button>
+    </div></article>`}).join("")
+  :`<div class="empty">No products found.</div>`;
+}
+function renderKids(){
+  const q=($("kidSearch")?.value||"").toLowerCase();
+  const list=kidItems.map((x,i)=>({x,i})).filter(o=>
+    (currentAge==="all"||o.x.category===currentAge)&&
+    (o.x.name+" "+o.x.category).toLowerCase().includes(q));
+  $("kidProducts").innerHTML=list.length?list.map((o,n)=>{
+    const x=o.x,i=o.i,sel=selectedSize["k"+i]||x.sizes[1]||x.sizes[0];
+    return `<article class="kid-card" style="animation-delay:${n*.07}s">
+    <div class="kid-media"><img class="front" src="${x.image1}"><img class="back" src="${x.image2}">
+    ${x.badge?`<span class="kid-badge">${x.badge}</span>`:""}</div>
+    <div class="kid-info"><small>${x.category} • Twinkle</small><h3>${x.name}</h3>
+    <div class="price">${money(x.price)}${x.oldPrice?`<span class="old">${money(x.oldPrice)}</span>`:""}</div>
+    <div class="sizes">${x.sizes.map(s=>`<button class="size ${sel===s?"active":""}" onclick="chooseSize('k${i}','${s}',this)">${s}</button>`).join("")}</div>
+    <button class="kid-add" onclick="addCart('kid',${i})">Add to Bag 🛍</button>
+    </div></article>`}).join("")
+  :`<div class="empty">No kids items found 🌈</div>`;
+}function filterCat(cat,scroll=true){
+  currentCat=cat;
+  $("shopTitle").textContent={all:"Latest arrivals",men:"Men collection",women:"Women collection"}[cat];
+  document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===cat));
+  render();if(scroll)$("shop").scrollIntoView({behavior:"smooth"});
+}
+function filterAge(age){
+  currentAge=age;
+  document.querySelectorAll("[data-age]").forEach(b=>b.classList.toggle("active",b.dataset.age===age));
+  renderKids();
+}
+function openTwinkle(){$("mainSite").style.display="none";$("twinkleWorld").classList.add("open");window.scrollTo(0,0);renderKids()}
+function closeTwinkle(){$("twinkleWorld").classList.remove("open");$("mainSite").style.display="block";window.scrollTo(0,0)}
+function chooseSize(key,size,btn){
+  selectedSize[key]=size;
+  btn.parentElement.querySelectorAll(".size").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+}
+function toggleWish(i,btn){
+  wishlist.has(i)?wishlist.delete(i):wishlist.add(i);
+  btn.classList.toggle("loved",wishlist.has(i));$("wishCount").textContent=wishlist.size;
+}
+function addCart(type,i){
+  const item=type==="kid"?kidItems[i]:items[i];
+  const key=(type==="kid"?"k":"a")+i;
+  cart.push({type,i,size:selectedSize[key]||item.sizes[1]||item.sizes[0]});
+  updateCart();toast(item.name+" added to your bag");
+}
+function cartItem(c){return c.type==="kid"?kidItems[c.i]:items[c.i]}
+function removeCart(n){cart.splice(n,1);updateCart()}
+function updateCart(){
+  $("cartCount").textContent=cart.length;$("twinkleCartCount").textContent=cart.length;
+  $("cartItems").innerHTML=cart.length?cart.map((c,n)=>{
+    const x=cartItem(c);
+    return `<div class="cart-item"><img src="${x.image1}">
+    <div><b>${x.name}</b><br><small>${c.type==="kid"?"✨ Twinkle":"NERIS"} • Size ${c.size}</small>
+    <div style="margin-top:8px;font-weight:700">${money(x.price)}</div></div>
+    <button class="remove" onclick="removeCart(${n})">✕</button></div>`}).join("")
+  :`<p style="color:#888;padding:34px 0">Your bag is empty.</p>`;
+  $("cartTotal").textContent=money(cart.reduce((t,c)=>t+cartItem(c).price,0));
+}
+function toggleCart(open){
+  $("cartDrawer").classList.toggle("open",open);
+  $("overlay").classList.toggle("show",open);
+  document.body.style.overflow=open?"hidden":"";
+}
+function checkout(){
+  if(!cart.length)return toast("Your bag is empty");
+  const lines=cart.map(c=>{const x=cartItem(c);
+    return `- ${c.type==="kid"?"[Twinkle] ":""}${x.name} (Size ${c.size}) — ${money(x.price)}`});
+  const msg=["Hello NERIS Clothing, I would like to order:","",...lines,"",
+    "Total: "+$("cartTotal").textContent].join("\n");
+  window.open(`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+function openModal(i){
+  const x=items[i];
+  $("modalImg").src=x.image1;
+  $("modalThumbs").innerHTML=x.images.map((src,n)=>
+    `<img src="${src}" class="${n===0?"active":""}" onclick="document.getElementById('modalImg').src='${src}';this.parentElement.querySelectorAll('img').forEach(t=>t.classList.remove('active'));this.classList.add('active')">`).join("");
+  $("modalCategory").textContent=x.category+" Collection";
+  $("modalTitle").textContent=x.name;
+  $("modalPrice").innerHTML=money(x.price)+(x.oldPrice?`<span class="old">${money(x.oldPrice)}</span>`:"");
+  $("modalDesc").textContent=x.description||"Premium quality with a comfortable modern fit.";
+  const sel=selectedSize["a"+i]||x.sizes[1]||x.sizes[0];
+  $("modalSizes").innerHTML=x.sizes.map(s=>
+    `<button class="size ${sel===s?"active":""}" onclick="chooseSize('a${i}','${s}',this)">${s}</button>`).join("");
+  $("modalAdd").onclick=()=>{addCart("adult",i);closeModal();toggleCart(true)};
+  $("modal").classList.add("open");
+}
+function closeModal(){$("modal").classList.remove("open")}
+let toastTimer;
+function toast(m){
+  const el=$("toast");el.textContent=m;el.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2400);
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();toggleCart(false)}});
+const canvas=$("effect"),ctx=canvas.getContext("2d");
+let W,H,particles=[],effectType="none",effectSpeed=1,raf;
+const symbols={flowers:["🌸","🌺","🌼"],hearts:["❤️","💗","💖"],stars:["✨","⭐","✦"]};
+const confettiColors=["#ff5c9e","#ffb703","#25a9ff","#7ac74f","#b3001b"];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;makeParticles()}
+function makeParticles(){
+  const count=Math.min(180,Math.floor(W/7));
+  particles=Array.from({length:count},()=>({
+    x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3.2,
+    size:14+Math.random()*18,speed:(.6+Math.random()*1.8)*effectSpeed,
+    drift:Math.random()*2-1,phase:Math.random()*6.28,
+    opacity:.45+Math.random()*.55,rot:Math.random()*6.28,
+    color:confettiColors[Math.floor(Math.random()*confettiColors.length)]}));
+}
+function drawEffect(){
+  ctx.clearRect(0,0,W,H);
+  if(effectType!=="none"){
+    particles.forEach((p,i)=>{
+      p.y+=p.speed;p.phase+=.012;p.rot+=.02;
+      p.x+=Math.sin(p.phase)*.7+p.drift*.25;
+      if(p.y>H+30){p.y=-30;p.x=Math.random()*W}
+      if(p.x>W+30)p.x=-30;if(p.x<-30)p.x=W+30;
+      ctx.save();ctx.globalAlpha=p.opacity;
+      if(effectType==="snow"){
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);
+        ctx.fillStyle="#fff";ctx.shadowColor="rgba(180,200,220,.9)";ctx.shadowBlur=6;ctx.fill();
+      }else if(effectType==="confetti"){
+        ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+        ctx.fillStyle=p.color;ctx.fillRect(-5,-3,10,6);
+      }else if(symbols[effectType]){
+        ctx.font=p.size+"px serif";ctx.textAlign="center";
+        ctx.fillText(symbols[effectType][i%3],p.x,p.y);
+      }
+      ctx.restore();
+    });
+  }
+  raf=requestAnimationFrame(drawEffect);
+}
+function startEffect(type,on,speed){
+  effectType=on?type:"none";effectSpeed=speed;
+  cancelAnimationFrame(raf);resize();drawEffect();
+}
+addEventListener("resize",resize);
+loadSheet();
+</script>
+</body>
+</html>
