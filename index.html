@@ -3,701 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NERIS Clothing — Men & Women Fashion | Twinkle Kids</title>
-<meta name="description" content="NERIS Clothing. Premium fashion for men and women, plus Twinkle by NERIS Clothing for kids. Islandwide delivery in Sri Lanka.">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<title>NERIS Clothing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{--theme:#b3001b;--bg:#f6f1ea;--speed:1}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Inter,Arial,sans-serif;color:#171717;background:#fff;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
-#snow{position:fixed;inset:0;z-index:9999;pointer-events:none}
-.topbar{background:#111;color:#fff;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px}
+body{font-family:Inter,Arial,sans-serif;color:#171717;background:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+#effect{position:fixed;inset:0;z-index:9999;pointer-events:none}
+.topbar{background:#111;color:#fff;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:10px}
 header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid #eee}
-.nav{max-width:1280px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
-.logo{font-family:"Playfair Display",serif;font-size:34px;font-weight:700;letter-spacing:.02em;line-height:.9}
-.logo span{color:#b3001b}
-.logo small{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:.55em;font-weight:600;margin-top:5px}
-.menu{display:flex;gap:30px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;align-items:center}
-.menu a{position:relative;padding:6px 0;cursor:pointer}
-.menu a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:#b3001b;transition:.35s}
-.menu a:hover:after,.menu a.active:after{width:100%}
-.header-search{position:relative;flex:1;max-width:360px;min-width:200px}
-.header-search input{width:100%;padding:13px 46px 13px 19px;border:1px solid #ddd;border-radius:30px;font:inherit;outline:0;background:#fafafa;transition:.3s}
-.header-search input:focus{border-color:#b3001b;background:#fff;box-shadow:0 0 0 4px rgba(179,0,27,.08)}
-.header-search button{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:#111;color:#fff;font-size:16px;transition:.3s}
-.header-search button:hover{background:#b3001b}
-.actions{display:flex;gap:10px}
-.icon-btn{position:relative;width:44px;height:44px;border:1px solid #e7e7e7;background:#fff;border-radius:50%;font-size:18px;transition:.3s}
-.icon-btn:hover{border-color:#111;transform:translateY(-2px)}
-.count{position:absolute;top:-5px;right:-5px;background:#b3001b;color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:20px;display:flex;align-items:center;justify-content:center}
-.hero{min-height:86vh;display:grid;grid-template-columns:1.05fr .95fr;background:#f6f1ea}
+.nav{max-width:1280px;margin:auto;padding:16px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:"Playfair Display",serif;font-size:34px;font-weight:700;line-height:.9}
+.logo span{color:var(--theme)}.logo small{display:block;font-family:Inter;font-size:9px;letter-spacing:.55em;margin-top:5px}
+.menu{display:flex;gap:28px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.menu a{cursor:pointer}.menu a:hover{color:var(--theme)}
+.header-search{position:relative;flex:1;max-width:360px;min-width:190px}
+.header-search input{width:100%;padding:13px 46px 13px 19px;border:1px solid #ddd;border-radius:30px;font:inherit;outline:0;background:#fafafa}
+.header-search button{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:#111;color:#fff}
+.icon-btn{position:relative;width:44px;height:44px;border:1px solid #e7e7e7;background:#fff;border-radius:50%;font-size:18px}
+.count{position:absolute;top:-5px;right:-5px;background:var(--theme);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.marquee{background:var(--theme);color:#fff;overflow:hidden;white-space:nowrap;padding:11px 0;font-weight:700}
+.marquee-track{display:inline-block;animation:marquee calc(24s/var(--speed)) linear infinite}
+.marquee-track span{margin:0 30px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.hero{min-height:86vh;display:grid;grid-template-columns:1.05fr .95fr;background:var(--bg)}
 .hero-copy{display:flex;flex-direction:column;justify-content:center;padding:80px max(24px,7vw)}
-.eyebrow{color:#b3001b;font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;margin-bottom:20px}
-.hero h1{font-family:"Playfair Display",serif;font-size:clamp(52px,7vw,96px);line-height:.98;font-weight:600}
-.hero h1 em{color:#b3001b}
+.eyebrow{color:var(--theme);font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(52px,7vw,96px);line-height:.98}
 .hero p{color:#666;font-size:17px;line-height:1.75;max-width:520px;margin:26px 0 34px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#111;color:#fff;border:1px solid #111;padding:16px 30px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:.35s}
-.btn:hover{background:#b3001b;border-color:#b3001b;transform:translateY(-3px);box-shadow:0 16px 32px rgba(179,0,27,.22)}
+.btn{display:inline-flex;background:#111;color:#fff;border:1px solid #111;padding:16px 30px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:.35s}
+.btn:hover{background:var(--theme);border-color:var(--theme);transform:translateY(-3px)}
 .btn.light{background:#fff;color:#111;border-color:#ddd}
-.btn.light:hover{background:#111;color:#fff;border-color:#111}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-.hero-stats{display:flex;gap:38px;margin-top:52px;padding-top:28px;border-top:1px solid #ddd2c4}
-.hero-stats b{font-family:"Playfair Display",serif;font-size:28px;display:block}
-.hero-stats span{color:#777;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .hero-media{position:relative;overflow:hidden;min-height:560px}
-.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s,transform 6s}
-.hero-media img.active{opacity:1;transform:scale(1)}
-.hero-card{position:absolute;left:28px;bottom:28px;z-index:2;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);padding:20px 22px;max-width:300px;box-shadow:0 20px 45px rgba(0,0,0,.16)}
-.hero-card small{color:#b3001b;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-.hero-card h3{font-family:"Playfair Display",serif;font-size:25px;margin:7px 0}
-.hero-card p{color:#666;font-size:14px;line-height:1.55}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.hero-media img.active{opacity:1}
+body[data-hero-motion="zoom"] .hero-media img.active{animation:heroZoom calc(7s/var(--speed)) ease both}
+@keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+body[data-text-motion="fade-up"] .hero-copy>*{animation:fadeUp calc(.9s/var(--speed)) both}
+body[data-text-motion="bounce"] .hero h1{animation:bounceIn calc(1s/var(--speed)) both}
+body[data-text-motion="glow"] .hero h1{animation:glow calc(2.4s/var(--speed)) ease-in-out infinite alternate}
+@keyframes fadeUp{from{opacity:0;transform:translateY(34px)}}
+@keyframes bounceIn{0%{opacity:0;transform:translateY(50px)}60%{transform:translateY(-12px)}100%{opacity:1}}
+@keyframes glow{to{text-shadow:0 0 28px var(--theme)}}
+body.motion-off *{animation:none!important;transition:none!important}
 .section{max-width:1280px;margin:auto;padding:92px 24px}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:38px}
-.section-head h2{font-family:"Playfair Display",serif;font-size:clamp(38px,5vw,58px);font-weight:600;line-height:1.05}
+.section-head h2{font-family:"Playfair Display",serif;font-size:clamp(38px,5vw,58px)}
 .section-head p{color:#777;line-height:1.7;max-width:460px}
 .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .category{position:relative;height:430px;overflow:hidden;cursor:pointer;background:#eee}
-.category img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.category img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
 .category:hover img{transform:scale(1.08)}
 .category:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 42%,rgba(0,0,0,.72))}
 .category div{position:absolute;left:28px;bottom:26px;z-index:2;color:#fff}
-.category small{letter-spacing:.28em;text-transform:uppercase;font-size:11px}
 .category h3{font-family:"Playfair Display",serif;font-size:40px;margin:6px 0}
-.category span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid #fff;padding-bottom:5px}
-.category.twinkle-cat h3{font-family:Fredoka,sans-serif}
-.shop-tools{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:34px;padding-bottom:24px;border-bottom:1px solid #eee}
+.shop-tools{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:34px;padding-bottom:24px;border-bottom:1px solid #eee}
 .filters{display:flex;gap:9px;flex-wrap:wrap}
-.filter{background:#fff;border:1px solid #ddd;padding:12px 22px;border-radius:30px;font-weight:600;transition:.3s}
-.filter:hover{border-color:#111;transform:translateY(-2px)}
-.filter.active{background:#111;color:#fff;border-color:#111}
-.filter.twinkle-filter{background:linear-gradient(135deg,#ffe3ef,#dff4ff);border-color:#ffc2da;font-family:Fredoka,sans-serif}
+.filter{background:#fff;border:1px solid #ddd;padding:12px 22px;border-radius:30px;font-weight:600}
+.filter.active{background:#111;color:#fff}
 .tools{display:flex;gap:10px;flex-wrap:wrap}
-.tools input,.tools select{padding:13px 17px;border:1px solid #ddd;border-radius:30px;font:inherit;outline:0;background:#fff;transition:.3s}
-.tools input:focus,.tools select:focus{border-color:#b3001b;box-shadow:0 0 0 4px rgba(179,0,27,.08)}
+.tools input,.tools select{padding:13px 17px;border:1px solid #ddd;border-radius:30px;font:inherit;outline:0}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px}
 .card{animation:fadeUp .7s both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}}
 .product-media{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f2f2f2;cursor:pointer}
-.product-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .65s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.product-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.65s}
 .product-media img.back{opacity:0}
-.card:hover .product-media img.front{opacity:0;transform:scale(1.06)}
-.card:hover .product-media img.back{opacity:1;transform:scale(1.06)}
-.badge{position:absolute;top:14px;left:14px;z-index:3;background:#b3001b;color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;padding:7px 10px;text-transform:uppercase}
-.heart{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.94);font-size:17px;transition:.3s}
-.heart:hover{transform:scale(1.12)}
-.heart.loved{background:#b3001b;color:#fff}
-.quick{position:absolute;left:14px;right:14px;bottom:14px;z-index:3;background:rgba(17,17,17,.92);color:#fff;border:0;padding:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px;opacity:0;transform:translateY(14px);transition:.4s}
-.card:hover .quick{opacity:1;transform:none}
-.product-info{padding:17px 2px 0}
-.product-info small{color:#999;letter-spacing:.18em;text-transform:uppercase;font-size:11px;font-weight:700}
-.product-info h3{font-size:16px;margin:7px 0 8px;font-weight:600}
-.price{font-weight:700}.old{color:#aaa;text-decoration:line-through;font-weight:400;margin-left:8px}
+.card:hover img.front{opacity:0;transform:scale(1.06)}
+.card:hover img.back{opacity:1;transform:scale(1.06)}
+.badge{position:absolute;top:14px;left:14px;z-index:3;background:var(--theme);color:#fff;font-size:11px;font-weight:700;padding:7px 10px;text-transform:uppercase}
+.heart{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:#fff}
+.heart.loved{background:var(--theme);color:#fff}
+.product-info{padding:17px 2px 0}.product-info small{color:#999;letter-spacing:.18em;text-transform:uppercase;font-size:11px;font-weight:700}
+.product-info h3{font-size:16px;margin:7px 0}.price{font-weight:700}.old{color:#aaa;text-decoration:line-through;font-weight:400;margin-left:8px}
 .sizes{display:flex;gap:7px;margin:14px 0;flex-wrap:wrap}
-.size{min-width:38px;padding:8px 10px;background:#fff;border:1px solid #ddd;font-weight:600;transition:.25s}
-.size:hover{border-color:#111;transform:translateY(-2px)}
-.size.active{background:#111;color:#fff;border-color:#111}
-.add{width:100%;padding:13px;background:#fff;border:1px solid #111;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px;transition:.3s}
-.add:hover{background:#b3001b;border-color:#b3001b;color:#fff}
+.size{min-width:38px;padding:8px 10px;background:#fff;border:1px solid #ddd;font-weight:600}
+.size.active{background:#111;color:#fff}
+.add{width:100%;padding:13px;background:#fff;border:1px solid #111;font-weight:700;text-transform:uppercase;font-size:12px}
+.add:hover{background:var(--theme);color:#fff;border-color:var(--theme)}
 .empty{grid-column:1/-1;text-align:center;color:#888;padding:70px 20px}
-.features{background:#111;color:#fff}
-.features-inner{max-width:1280px;margin:auto;padding:64px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
-.feature{border-left:1px solid #333;padding-left:22px}
-.feature b{font-family:"Playfair Display",serif;font-size:24px;display:block;margin-bottom:8px}
-.feature p{color:#aaa;line-height:1.65;font-size:14px}
-.editorial{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:#f6f1ea}
-.editorial img{width:100%;height:100%;min-height:560px;object-fit:cover}
-.editorial-copy{display:flex;flex-direction:column;justify-content:center;padding:80px max(24px,7vw)}
-.editorial-copy h2{font-family:"Playfair Display",serif;font-size:clamp(42px,5vw,68px);line-height:1.05;font-weight:600}
-.editorial-copy p{color:#666;line-height:1.8;margin:24px 0 32px;max-width:520px}
-.newsletter{text-align:center;max-width:760px;margin:auto;padding:92px 24px}
-.newsletter h2{font-family:"Playfair Display",serif;font-size:clamp(38px,5vw,58px);font-weight:600}
-.newsletter p{color:#777;line-height:1.7;margin:18px auto 30px}
-.newsletter form{display:flex;max-width:560px;margin:auto}
-.newsletter input{flex:1;padding:17px 20px;border:1px solid #ddd;border-right:0;font:inherit;outline:0;min-width:0}
-footer{background:#0d0d0d;color:#fff}
-.footer-inner{max-width:1280px;margin:auto;padding:70px 24px 34px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:42px}
-footer h4{font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px}
+.features{background:#111;color:#fff}.features-inner{max-width:1280px;margin:auto;padding:64px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.feature{border-left:1px solid #333;padding-left:22px}.feature b{font-family:"Playfair Display",serif;font-size:24px;display:block;margin-bottom:8px}.feature p{color:#aaa;line-height:1.65;font-size:14px}
+footer{background:#0d0d0d;color:#fff}.footer-inner{max-width:1280px;margin:auto;padding:64px 24px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:42px}
 footer p,footer a{color:#aaa;line-height:1.9;font-size:14px;display:block;cursor:pointer}
-footer a:hover{color:#fff}
 .copyright{border-top:1px solid #262626;text-align:center;color:#777;padding:22px;font-size:13px}
-.drawer{position:fixed;top:0;right:-440px;width:min(94vw,420px);height:100dvh;background:#fff;z-index:400;box-shadow:-20px 0 55px rgba(0,0,0,.18);padding:30px;transition:right .55s cubic-bezier(.2,.9,.25,1);overflow:auto}
-.drawer.open{right:0}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);z-index:350;opacity:0;visibility:hidden;transition:.4s}
-.overlay.show{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:-440px;width:min(94vw,420px);height:100dvh;background:#fff;z-index:400;padding:30px;transition:right .55s;overflow:auto}
+.drawer.open{right:0}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:350;opacity:0;visibility:hidden;transition:.4s}.overlay.show{opacity:1;visibility:visible}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #eee}
 .drawer-head h2{font-family:"Playfair Display",serif;font-size:34px}
-.close{width:42px;height:42px;border:1px solid #ddd;background:#fff;border-radius:50%;font-size:18px;transition:.3s}
-.close:hover{transform:rotate(90deg);border-color:#111}
-.cart-item{display:grid;grid-template-columns:74px 1fr auto;gap:15px;padding:20px 0;border-bottom:1px solid #eee;animation:fadeUp .45s both}
-.cart-item img{width:74px;height:92px;object-fit:cover}
-.cart-item small{color:#888}
-.remove{border:0;background:none;color:#b3001b;font-size:18px}
+.close{width:42px;height:42px;border:1px solid #ddd;background:#fff;border-radius:50%}
+.cart-item{display:grid;grid-template-columns:74px 1fr auto;gap:15px;padding:20px 0;border-bottom:1px solid #eee}
+.cart-item img{width:74px;height:92px;object-fit:cover}.remove{border:0;background:none;color:var(--theme);font-size:18px}
 .total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin:26px 0}
-.modal{display:none;position:fixed;inset:0;z-index:380;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex}
-.modal-box{background:#fff;width:min(960px,100%);max-height:92dvh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;animation:modalIn .5s cubic-bezier(.2,.9,.3,1)}
-@keyframes modalIn{from{opacity:0;transform:translateY(35px) scale(.97)}}
-.modal-media{position:relative;min-height:560px;background:#eee;overflow:hidden;cursor:grab;touch-action:none}
-.modal-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
-.modal-copy{padding:46px;position:relative}
-.modal-copy h2{font-family:"Playfair Display",serif;font-size:42px;line-height:1.1;margin:10px 0 16px}
-.modal-copy p{color:#666;line-height:1.75;margin:20px 0}
-.modal-close{position:absolute;top:18px;right:18px}
-.drag-note{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;background:rgba(0,0,0,.68);color:#fff;padding:9px 15px;border-radius:30px;font-size:12px;white-space:nowrap}
-#toast{position:fixed;left:50%;bottom:28px;z-index:500;transform:translate(-50%,80px);background:#111;color:#fff;padding:15px 23px;border-radius:30px;font-weight:600;opacity:0;transition:.45s;box-shadow:0 18px 40px rgba(0,0,0,.25);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.modal{display:none;position:fixed;inset:0;z-index:380;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}.modal-box{background:#fff;width:min(960px,100%);max-height:92dvh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;animation:fadeUp .5s both}
+.modal-media{position:relative;min-height:560px;background:#eee}.modal-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumbs{position:absolute;left:14px;right:14px;bottom:14px;z-index:3;display:flex;gap:8px}
+.thumbs img{position:static;width:62px;height:76px;object-fit:cover;border:3px solid #fff;cursor:pointer;opacity:.75}
+.thumbs img.active{opacity:1;border-color:var(--theme)}
+.modal-copy{padding:46px;position:relative}.modal-copy h2{font-family:"Playfair Display",serif;font-size:42px;margin:10px 0}.modal-copy p{color:#666;line-height:1.75;margin:20px 0}
+#toast{position:fixed;left:50%;bottom:28px;z-index:10000;transform:translate(-50%,80px);background:#111;color:#fff;padding:15px 23px;border-radius:30px;font-weight:600;opacity:0;transition:.45s;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #toast.show{transform:translate(-50%,0);opacity:1}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s}
-.reveal.visible{opacity:1;transform:none}
-#twinkleWorld{display:none;position:relative;min-height:100vh;background:linear-gradient(180deg,#fff3f8,#eef9ff 48%,#fff8df);overflow:hidden;font-family:Fredoka,Inter,sans-serif;color:#33261f}
-#twinkleWorld.open{display:block;animation:worldIn .8s cubic-bezier(.2,.9,.3,1)}
-@keyframes worldIn{from{opacity:0;transform:scale(1.04)}}
-.star{position:absolute;color:#ffb703;pointer-events:none;animation:twinkleStar 1.8s ease-in-out infinite;text-shadow:0 0 14px rgba(255,183,3,.8)}
-@keyframes twinkleStar{0%,100%{opacity:.25;transform:scale(.65)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
-.cloud{position:absolute;background:#fff;border-radius:60px;opacity:.85;pointer-events:none;animation:cloudMove 16s ease-in-out infinite alternate;box-shadow:35px 8px 0 #fff,-35px 10px 0 #fff}
-@keyframes cloudMove{to{transform:translateX(55px)}}
-.twinkle-nav{position:relative;z-index:5;max-width:1240px;margin:auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.back-btn{background:#fff;border:2px solid #ffd1e3;padding:12px 20px;border-radius:30px;font-weight:700;transition:.3s;box-shadow:0 10px 24px rgba(255,143,184,.25)}
-.back-btn:hover{transform:translateY(-3px) rotate(-1deg)}
-.twinkle-logo{text-align:center;line-height:1}
-.twinkle-logo b{font-size:clamp(34px,6vw,58px);background:linear-gradient(90deg,#ff5c9e,#ffb703,#25a9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.twinkle-logo small{display:block;font-family:Inter;font-size:11px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#77694f;margin-top:7px}
-.twinkle-search{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:10px 20px 0}
-.twinkle-search input{width:100%;padding:16px 52px 16px 22px;border:3px solid #ffd1e3;border-radius:34px;font-family:Fredoka;font-size:17px;outline:0;background:#fff;transition:.3s}
-.twinkle-search input:focus{border-color:#ff8fb8;box-shadow:0 0 0 5px rgba(255,143,184,.18)}
-.twinkle-search span{position:absolute;right:38px;top:50%;transform:translateY(-40%);font-size:20px}
-.twinkle-hero{position:relative;z-index:2;text-align:center;padding:45px 24px 25px}
-.twinkle-hero h1{font-size:clamp(46px,8vw,92px);line-height:1.02}
-.twinkle-hero h1 span{color:#ff5c9e}
-.twinkle-hero p{font-family:Inter;color:#77694f;line-height:1.75;max-width:620px;margin:20px auto 0}
-.age-filters{position:relative;z-index:2;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:28px 20px 8px}
-.age-btn{background:#fff;border:2px solid #ffe0ec;padding:12px 22px;border-radius:30px;font-weight:700;font-size:16px;transition:.3s}
-.age-btn:hover{transform:translateY(-4px) rotate(-1deg)}
-.age-btn.active{background:#33261f;color:#fff;border-color:#33261f}
-.twinkle-grid{position:relative;z-index:2;max-width:1240px;margin:auto;padding:38px 24px 90px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
-.kid-card{background:rgba(255,255,255,.92);border:3px solid #fff;border-radius:28px;padding:14px;box-shadow:0 22px 45px rgba(120,80,120,.14);animation:fadeUp .7s both;transition:.35s}
+#twinkleWorld{display:none;min-height:100vh;background:linear-gradient(180deg,#fff3f8,#eef9ff 48%,#fff8df);font-family:Fredoka,sans-serif;color:#33261f}
+#twinkleWorld.open{display:block;animation:fadeUp .7s both}
+.twinkle-nav{max-width:1240px;margin:auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.back-btn{background:#fff;border:2px solid #ffd1e3;padding:12px 20px;border-radius:30px;font-weight:700}
+.twinkle-logo{text-align:center}.twinkle-logo b{font-size:clamp(34px,6vw,58px);background:linear-gradient(90deg,#ff5c9e,#ffb703,#25a9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.twinkle-logo small{display:block;font-family:Inter;font-size:11px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#77694f}
+.twinkle-hero{text-align:center;padding:45px 24px 20px}.twinkle-hero h1{font-size:clamp(46px,8vw,92px)}
+.twinkle-hero p{font-family:Inter;color:#77694f;line-height:1.75;max-width:620px;margin:18px auto 0}
+.twinkle-search{max-width:560px;margin:20px auto 0;padding:0 20px}.twinkle-search input{width:100%;padding:16px 22px;border:3px solid #ffd1e3;border-radius:34px;font-family:Fredoka;font-size:17px;outline:0}
+.age-filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:28px 20px 8px}
+.age-btn{background:#fff;border:2px solid #ffe0ec;padding:12px 22px;border-radius:30px;font-weight:700;font-size:16px}
+.age-btn.active{background:#33261f;color:#fff}
+.twinkle-grid{max-width:1240px;margin:auto;padding:38px 24px 90px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+.kid-card{background:rgba(255,255,255,.94);border-radius:28px;padding:14px;box-shadow:0 22px 45px rgba(120,80,120,.14);animation:fadeUp .7s both;transition:.35s}
 .kid-card:hover{transform:translateY(-9px) rotate(-1deg)}
 .kid-media{position:relative;aspect-ratio:3/3.6;overflow:hidden;border-radius:21px;background:#ffeef6}
-.kid-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform .9s}
-.kid-media img.back{opacity:0}
-.kid-card:hover .kid-media img.front{opacity:0;transform:scale(1.07)}
-.kid-card:hover .kid-media img.back{opacity:1;transform:scale(1.07)}
-.kid-badge{position:absolute;top:12px;left:12px;z-index:3;background:#ffb703;color:#33261f;font-size:12px;font-weight:800;padding:7px 12px;border-radius:20px;transform:rotate(-4deg)}
-.kid-info{padding:16px 4px 4px;text-align:center}
-.kid-info small{color:#ff5c9e;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
-.kid-info h3{font-size:20px;margin:7px 0}
-.kid-info .old{color:#bbb}
-.kid-info .sizes{justify-content:center}
-.kid-info .size{border:2px solid #ffd1e3;border-radius:20px}
-.kid-info .size.active{background:#ff5c9e;border-color:#ff5c9e;color:#fff}
-.kid-add{width:100%;padding:14px;border:0;border-radius:24px;background:linear-gradient(90deg,#ff8fb8,#8fd8ff);font-weight:800;font-size:16px;transition:.3s}
-.kid-add:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 28px rgba(255,143,184,.4)}
-.twinkle-footer{position:relative;z-index:2;text-align:center;padding:0 24px 70px;color:#77694f;font-family:Inter;line-height:1.8}
-@media(max-width:980px){.menu{display:none}.hero{grid-template-columns:1fr}.hero-media{min-height:520px}.grid,.twinkle-grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:1fr}.category{height:360px}.features-inner{grid-template-columns:repeat(2,1fr)}.editorial{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}.modal-box{grid-template-columns:1fr}.modal-media{min-height:440px}}
-@media(max-width:560px){.nav{padding:14px 18px}.logo{font-size:29px}.header-search{order:3;flex-basis:100%;max-width:none}.hero-copy{padding:58px 22px}.hero-stats{gap:22px}.section{padding:66px 18px}.section-head{display:block}.section-head p{margin-top:14px}.grid,.twinkle-grid{gap:28px 13px}.product-info h3{font-size:14px}.quick{display:none}.features-inner{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr}.newsletter form{display:block}.newsletter input{width:100%;border-right:1px solid #ddd;margin-bottom:10px}.newsletter .btn{width:100%}.modal-copy{padding:32px 24px}.twinkle-nav{padding:18px}.back-btn{padding:10px 14px;font-size:13px}}
+.kid-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.6s}.kid-media img.back{opacity:0}
+.kid-card:hover img.front{opacity:0}.kid-card:hover img.back{opacity:1}
+.kid-badge{position:absolute;top:12px;left:12px;z-index:3;background:#ffb703;font-size:12px;font-weight:800;padding:7px 12px;border-radius:20px}
+.kid-info{padding:16px 4px;text-align:center}.kid-info .sizes{justify-content:center}.kid-info .size{border:2px solid #ffd1e3;border-radius:20px}.kid-info .size.active{background:#ff5c9e;border-color:#ff5c9e}
+.kid-add{width:100%;padding:14px;border:0;border-radius:24px;background:linear-gradient(90deg,#ff8fb8,#8fd8ff);font-weight:800;font-size:16px}
+@media(max-width:980px){.menu{display:none}.hero{grid-template-columns:1fr}.grid,.twinkle-grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:1fr}.features-inner{grid-template-columns:repeat(2,1fr)}.footer-inner{grid-template-columns:1fr 1fr}.modal-box{grid-template-columns:1fr}}
+@media(max-width:560px){.header-search{order:3;flex-basis:100%;max-width:none}.section{padding:66px 18px}.section-head{display:block}.features-inner,.footer-inner{grid-template-columns:1fr}.hero-copy{padding:58px 22px}}
 </style>
 </head>
-<body>
-<canvas id="snow"></canvas>
-
+<body data-hero-motion="zoom" data-text-motion="fade-up">
+<canvas id="effect"></canvas>
 <div id="mainSite">
-<div class="topbar">Islandwide delivery &nbsp;•&nbsp; Cash on delivery &nbsp;•&nbsp; New collection available</div>
-
-<header>
-  <div class="nav">
-    <a class="logo" href="#">neris<span>.</span><small>CLOTHING</small></a>
-    <nav class="menu">
-      <a data-menu="all" class="active" onclick="filterCat('all')">Shop All</a>
-      <a data-menu="men" onclick="filterCat('men')">Men</a>
-      <a data-menu="women" onclick="filterCat('women')">Women</a>
-    </nav>
-    <form class="header-search" onsubmit="submitSearch(event)">
-      <input id="headerSearch" placeholder="Search dress, shirt, denim..." oninput="syncSearch(this.value)">
-      <button type="submit" aria-label="Search">🔍</button>
-    </form>
-    <div class="actions">
-      <button class="icon-btn" aria-label="Wishlist" onclick="toast('Wishlist: '+wishlist.size+' item(s)')">♡<span class="count" id="wishCount">0</span></button>
-      <button class="icon-btn" aria-label="Cart" onclick="toggleCart(true)">🛍<span class="count" id="cartCount">0</span></button>
-    </div>
-  </div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">New Season Collection</div>
-      <h1>Style for<br>every <em>moment.</em></h1>
-      <p>Thoughtfully selected fashion for men and women, plus a magical separate world for your little ones at Twinkle by NERIS Clothing. Premium fabrics, modern fits and timeless pieces made for everyday confidence.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#shop">Shop Collection →</a>
-        <a class="btn light" href="#categories">Explore Categories</a>
-      </div>
-      <div class="hero-stats">
-        <div><b>500+</b><span>Happy Customers</span></div>
-        <div><b>Islandwide</b><span>Delivery</span></div>
-        <div><b>COD</b><span>Available</span></div>
-      </div>
-    </div>
-    <div class="hero-media" id="heroMedia">
-      <img class="active" src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1400">
-      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400">
-      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400">
-      <div class="hero-card">
-        <small>Featured Collection</small>
-        <h3>The Everyday Edit</h3>
-        <p>Clean silhouettes and versatile essentials for the whole family.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section reveal" id="categories">
-    <div class="section-head">
-      <h2>Shop by<br>category</h2>
-      <p>Discover collections designed for every age, occasion and personal style.</p>
-    </div>
-    <div class="categories">
-      <article class="category" onclick="filterCat('men')">
-        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1000">
-        <div><small>Collection 01</small><h3>Men</h3><span>Shop Now →</span></div>
-      </article>
-      <article class="category" onclick="filterCat('women')">
-        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=1000">
-        <div><small>Collection 02</small><h3>Women</h3><span>Shop Now →</span></div>
-      </article>
-      <article class="category twinkle-cat" onclick="openTwinkle()">
-        <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=1000">
-        <div><small>Collection 03 • For Little Stars</small><h3>✨ Twinkle</h3><span>Enter Kids World →</span></div>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="shop" style="padding-top:20px">
-    <div class="section-head">
-      <h2 id="shopTitle">Latest arrivals</h2>
-      <p>Hover or tap a product to view another angle. Select your size and add it to your bag.</p>
-    </div>
-    <div class="shop-tools">
-      <div class="filters">
-        <button class="filter active" data-filter="all" onclick="filterCat('all',false)">All</button>
-        <button class="filter" data-filter="men" onclick="filterCat('men',false)">Men</button>
-        <button class="filter" data-filter="women" onclick="filterCat('women',false)">Women</button>
-        <button class="filter twinkle-filter" onclick="openTwinkle()">✨ Twinkle Kids →</button>
-      </div>
-      <div class="tools">
-        <input id="search" placeholder="Search products..." oninput="syncSearch(this.value,true)">
-        <select id="sort" onchange="render()">
-          <option value="new">Sort: Featured</option>
-          <option value="low">Price: Low to High</option>
-          <option value="high">Price: High to Low</option>
-        </select>
-      </div>
-    </div>
-    <div class="grid" id="products"></div>
-  </section>
-
-  <section class="features">
-    <div class="features-inner">
-      <div class="feature"><b>Islandwide Delivery</b><p>Fast and reliable delivery to your doorstep, anywhere in Sri Lanka.</p></div>
-      <div class="feature"><b>Cash on Delivery</b><p>Shop with confidence and pay when your order arrives.</p></div>
-      <div class="feature"><b>Quality Checked</b><p>Every item is carefully checked before it is packed and dispatched.</p></div>
-      <div class="feature"><b>Easy Ordering</b><p>Order directly through WhatsApp with personal customer support.</p></div>
-    </div>
-  </section>
-
-  <section class="editorial reveal">
-    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400">
-    <div class="editorial-copy">
-      <div class="eyebrow">The NERIS Standard</div>
-      <h2>Designed to be worn, made to be remembered.</h2>
-      <p>We believe great clothing should feel as good as it looks. That is why every NERIS piece is selected for comfort, quality and effortless style.</p>
-      <div><a class="btn" href="#shop">Discover More →</a></div>
-    </div>
-  </section>
-
-  <section class="newsletter reveal">
-    <div class="eyebrow">Stay Updated</div>
-    <h2>Join the NERIS list</h2>
-    <p>Be first to hear about new arrivals, seasonal collections and exclusive offers.</p>
-    <form onsubmit="subscribe(event)">
-      <input id="email" type="email" required placeholder="Enter your email address">
-      <button class="btn" type="submit">Subscribe</button>
-    </form>
-  </section>
-</main>
-
-<footer>
-  <div class="footer-inner">
-    <div>
-      <a class="logo" href="#" style="color:#fff">neris<span>.</span><small style="color:#aaa">CLOTHING</small></a>
-      <p style="margin-top:22px;max-width:320px">Premium everyday fashion for men and women, plus Twinkle for kids, delivered islandwide.</p>
-    </div>
-    <div><h4>Shop</h4><a onclick="filterCat('men')">Men</a><a onclick="filterCat('women')">Women</a><a onclick="openTwinkle()">✨ Twinkle Kids</a><a onclick="filterCat('all')">New Arrivals</a></div>
-    <div><h4>Customer Care</h4><a href="#">Delivery Information</a><a href="#">Exchange Policy</a><a href="#">Size Guide</a><a href="#">FAQs</a></div>
-    <div><h4>Contact</h4><p>WhatsApp<br>07X XXX XXXX</p><p>Email<br>hello@nerisclothing.lk</p><p>Sri Lanka</p></div>
-  </div>
-  <div class="copyright">© 2026 NERIS Clothing. All rights reserved.</div>
-</footer>
-</div>
-
-<div id="twinkleWorld">
-  <div id="stars"></div>
-  <div class="cloud" style="width:110px;height:38px;top:120px;left:6%"></div>
-  <div class="cloud" style="width:90px;height:32px;top:230px;right:9%;animation-delay:-7s"></div>
-  <div class="cloud" style="width:80px;height:30px;top:520px;left:3%;animation-delay:-11s"></div>
-  <div class="twinkle-nav">
-    <button class="back-btn" onclick="closeTwinkle()">← Back to NERIS</button>
-    <div class="twinkle-logo"><b>✨ Twinkle ✨</b><small>by NERIS Clothing</small></div>
-    <button class="back-btn" onclick="toggleCart(true)">🛍 Bag <span id="twinkleCartCount">0</span></button>
-  </div>
-  <section class="twinkle-hero">
-    <h1>Welcome to the<br><span>Twinkle World!</span> 🌈</h1>
-    <p>Soft, colourful and comfy clothes for little stars. Pick an age, choose a favourite, and add it to your bag.</p>
-  </section>
-  <div class="twinkle-search">
-    <input id="kidSearch" placeholder="Search kids clothes..." oninput="renderKids()">
-    <span>🔍</span>
-  </div>
-  <div class="age-filters">
-    <button class="age-btn active" data-age="all" onclick="filterAge('all')">🌟 All Ages</button>
-    <button class="age-btn" data-age="baby" onclick="filterAge('baby')">👶 Baby 0–2</button>
-    <button class="age-btn" data-age="toddler" onclick="filterAge('toddler')">🧸 Toddler 3–5</button>
-    <button class="age-btn" data-age="junior" onclick="filterAge('junior')">🚀 Junior 6–12</button>
-  </div>
-  <div class="twinkle-grid" id="kidProducts"></div>
-  <div class="twinkle-footer">
-    <b style="font-family:Fredoka;font-size:22px;color:#33261f">✨ Twinkle by NERIS Clothing ✨</b><br>
-    Islandwide delivery • Cash on delivery • WhatsApp: 07X XXX XXXX
-  </div>
-</div>
-
-<div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
-
-<aside class="drawer" id="cartDrawer">
-  <div class="drawer-head"><h2>Your Bag</h2><button class="close" onclick="toggleCart(false)">✕</button></div>
-  <div id="cartItems"></div>
-  <div class="total"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
-  <button class="btn" style="width:100%" onclick="checkout()">Checkout via WhatsApp →</button>
-  <p style="color:#888;font-size:13px;line-height:1.6;margin-top:16px;text-align:center">Delivery charges will be confirmed when you place your order.</p>
-</aside>
-
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-box">
-    <div class="modal-media" id="modalMedia">
-      <img id="modalFront">
-      <img id="modalBack" style="opacity:0">
-      <span class="drag-note">← Drag to view front / back →</span>
-    </div>
-    <div class="modal-copy">
-      <button class="close modal-close" onclick="closeModal()">✕</button>
-      <small id="modalCategory" style="color:#b3001b;font-weight:700;letter-spacing:.22em;text-transform:uppercase"></small>
-      <h2 id="modalTitle"></h2>
-      <div class="price" id="modalPrice" style="font-size:22px"></div>
-      <p>Premium quality fabric with a comfortable modern fit. Carefully checked and ready for islandwide delivery.</p>
-      <b style="font-size:13px;letter-spacing:.12em;text-transform:uppercase">Select Size</b>
-      <div class="sizes" id="modalSizes"></div>
-      <button class="btn" id="modalAdd" style="width:100%;margin-top:14px">Add to Bag</button>
-      <p style="font-size:13px">✓ Cash on Delivery &nbsp;&nbsp; ✓ Islandwide Delivery</p>
-    </div>
-  </div>
-</div>
-
-<div id="toast"></div>
-
-<script>
-const WA="94XXXXXXXXX";
-const items=[
-["men","Premium Cotton T-Shirt",2490,3490,"photo-1521572163474-6864f9cf17ab","photo-1503341504253-dff4815485f1","New"],
-["men","Classic Casual Shirt",3490,4490,"photo-1596755094514-f87e34085b2c","photo-1602810318383-e386cc2a3ccf","Bestseller"],
-["men","Tailored Jacket",5490,7490,"photo-1591047139829-d91aecb6caea","photo-1551028719-00167b16eac5","Save 27%"],
-["men","Slim Fit Denim",4490,5490,"photo-1542272604-787c3835535d","photo-1475178626620-a4d074967452","New"],
-["women","Elegant Day Dress",3990,5490,"photo-1594633312681-425c7b97ccd1","photo-1572804013309-59a88b7e92f1","Bestseller"],
-["women","Premium Blouse",2990,3990,"photo-1551163943-3f6a855d1153","photo-1564257631407-4deb1f99d992","New"],
-["women","Summer Midi Dress",3490,4490,"photo-1572804013309-59a88b7e92f1","photo-1595777457583-95e059d581b8","Save 22%"],
-["women","Essential Fashion Top",2290,2990,"photo-1509631179647-0177331693ae","photo-1483985988355-763728e1935b","New"]
-];
-const kidItems=[
-["baby","Baby Soft Onesie",1290,1690,"photo-1522771930-78848d9293e8","photo-1519238263530-99bdd11df2ea","Soft ☁️",["0-6M","6-12M","1-2Y"]],
-["baby","Baby Star Romper",1490,1990,"photo-1518831959646-742c3a14ebf7","photo-1522771930-78848d9293e8","New ⭐",["0-6M","6-12M","1-2Y"]],
-["baby","Baby Cotton Set",1690,2190,"photo-1519457431-44ccd64a579b","photo-1518831959646-742c3a14ebf7","Cute 🌈",["0-6M","6-12M","1-2Y"]],
-["toddler","Girls Occasion Dress",1990,2790,"photo-1503919545889-aef636e10ad4","photo-1476234251651-f353703a034d","Party 🎀",["3Y","4Y","5Y"]],
-["toddler","Kids Cotton T-Shirt",1190,1590,"photo-1519238263530-99bdd11df2ea","photo-1503341504253-dff4815485f1","Fun 🌈",["3Y","4Y","5Y"]],
-["toddler","Dino Adventure Tee",1290,1690,"photo-1503341504253-dff4815485f1","photo-1519238263530-99bdd11df2ea","Dino 🦖",["3Y","4Y","5Y"]],
-["toddler","Tutu Twirl Dress",2190,2990,"photo-1476234251651-f353703a034d","photo-1503919545889-aef636e10ad4","Twirl ✨",["3Y","4Y","5Y"]],
-["junior","Kids Party Outfit",2490,3290,"photo-1471286174890-9c112ffca5b4","photo-1514090458221-65bb69cf63e6","Party 🎉",["6Y","8Y","10Y","12Y"]],
-["junior","Kids Casual Set",1790,2290,"photo-1445796886651-d31a2c15f3c9","photo-1519238263530-99bdd11df2ea","Cute 🌸",["6Y","8Y","10Y","12Y"]],
-["junior","Junior Star Hoodie",2490,3290,"photo-1556821840-3a63f95609a7","photo-1578681994506-b8f463449011","Cool 🚀",["6Y","8Y","10Y","12Y"]],
-["junior","Junior Denim Jacket",2990,3990,"photo-1576995853123-5a10305d93c0","photo-1542272604-787c3835535d","New ⭐",["6Y","8Y","10Y","12Y"]],
-["junior","Junior Graphic Tee",1490,1990,"photo-1576566588028-4147f3842f27","photo-1503341504253-dff4815485f1","Fun 🎨",["6Y","8Y","10Y","12Y"]]
-];
-let currentCat="all",currentAge="all",cart=[],wishlist=new Set(),selectedSize={},modalItem=null;
-const titles={all:"Latest arrivals",men:"Men collection",women:"Women collection"};
-const money=n=>"Rs. "+n.toLocaleString("en-LK");
-
-function syncSearch(value,fromShop=false){
-  if(fromShop){
-    document.getElementById("headerSearch").value=value;
-  }else{
-    document.getElementById("search").value=value;
-  }
-  render();
-}
-function submitSearch(e){
-  e.preventDefault();
-  document.getElementById("shop").scrollIntoView({behavior:"smooth"});
-}
-function render(){
-  const q=document.getElementById("search").value.toLowerCase();
-  const sort=document.getElementById("sort").value;
-  let list=items.map((x,i)=>({x,i})).filter(o=>
-    (currentCat==="all"||o.x[0]===currentCat)&&
-    (o.x[1]+" "+o.x[0]).toLowerCase().includes(q));
-  if(sort==="low")list.sort((a,b)=>a.x[2]-b.x[2]);
-  if(sort==="high")list.sort((a,b)=>b.x[2]-a.x[2]);
-  document.getElementById("products").innerHTML=list.length?list.map((o,n)=>{
-    const x=o.x,i=o.i;
-    return `<article class="card" style="animation-delay:${n*.06}s">
-      <div class="product-media" onclick="openModal(${i})">
-        <img class="front" src="https://images.unsplash.com/${x[4]}?w=800" alt="${x[1]}">
-        <img class="back" src="https://images.unsplash.com/${x[5]}?w=800" alt="${x[1]} alternate view">
-        <span class="badge">${x[6]}</span>
-        <button class="heart ${wishlist.has(i)?"loved":""}" onclick="event.stopPropagation();toggleWish(${i},this)" aria-label="Add to wishlist">♡</button>
-        <button class="quick">Quick View</button>
-      </div>
-      <div class="product-info">
-        <small>${x[0]} Collection</small>
-        <h3>${x[1]}</h3>
-        <div class="price">${money(x[2])}<span class="old">${money(x[3])}</span></div>
-        <div class="sizes">${["S","M","L","XL"].map(s=>
-          `<button class="size ${(selectedSize["a"+i]||"M")===s?"active":""}" onclick="chooseSize('a${i}','${s}',this)">${s}</button>`).join("")}
-        </div>
-        <button class="add" onclick="addCart('adult',${i})">Add to Bag</button>
-      </div>
-    </article>`;
-  }).join(""):`<div class="empty">No products found for “${q}”. Please try another search.</div>`;
-}
-function renderKids(){
-  const q=(document.getElementById("kidSearch")?.value||"").toLowerCase();
-  const list=kidItems.map((x,i)=>({x,i}))
-    .filter(o=>(currentAge==="all"||o.x[0]===currentAge)&&
-      (o.x[1]+" "+o.x[0]).toLowerCase().includes(q));
-  document.getElementById("kidProducts").innerHTML=list.length?list.map((o,n)=>{
-    const x=o.x,i=o.i;
-    const selected=selectedSize["k"+i]||x[7][Math.min(1,x[7].length-1)];
-    return `<article class="kid-card" style="animation-delay:${n*.07}s">
-      <div class="kid-media">
-        <img class="front" src="https://images.unsplash.com/${x[4]}?w=800">
-        <img class="back" src="https://images.unsplash.com/${x[5]}?w=800">
-        <span class="kid-badge">${x[6]}</span>
-      </div>
-      <div class="kid-info">
-        <small>${x[0]} • Twinkle</small>
-        <h3>${x[1]}</h3>
-        <div class="price">${money(x[2])}<span class="old">${money(x[3])}</span></div>
-        <div class="sizes">${x[7].map(s=>
-          `<button class="size ${selected===s?"active":""}" onclick="chooseSize('k${i}','${s}',this)">${s}</button>`).join("")}
-        </div>
-        <button class="kid-add" onclick="addCart('kid',${i})">Add to Bag 🛍</button>
-      </div>
-    </article>`;
-  }).join(""):`<div class="empty" style="grid-column:1/-1">No kids items found. Try another search 🌈</div>`;
-}
-function makeStars(){
-  const box=document.getElementById("stars");
-  if(box.children.length)return;
-  for(let i=0;i<70;i++){
-    const s=document.createElement("span");
-    s.className="star";s.textContent=["✦","★","✧"][i%3];
-    s.style.left=Math.random()*98+"%";
-    s.style.top=Math.random()*1600+"px";
-    s.style.fontSize=(12+Math.random()*22)+"px";
-    s.style.animationDelay=(Math.random()*1.8)+"s";
-    box.appendChild(s);
-  }
-}
-function openTwinkle(){
-  makeStars();renderKids();
-  document.getElementById("mainSite").style.display="none";
-  document.getElementById("twinkleWorld").classList.add("open");
-  window.scrollTo(0,0);
-  toast("✨ Welcome to Twinkle World!");
-}
-function closeTwinkle(){
-  document.getElementById("twinkleWorld").classList.remove("open");
-  document.getElementById("mainSite").style.display="block";
-  window.scrollTo(0,0);
-}
-function filterAge(age){
-  currentAge=age;
-  document.querySelectorAll("[data-age]").forEach(b=>b.classList.toggle("active",b.dataset.age===age));
-  renderKids();
-}
-function filterCat(cat,scroll=true){
-  currentCat=cat;
-  document.getElementById("shopTitle").textContent=titles[cat];
-  document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===cat));
-  document.querySelectorAll("[data-menu]").forEach(b=>b.classList.toggle("active",b.dataset.menu===cat));
-  render();
-  if(scroll)document.getElementById("shop").scrollIntoView({behavior:"smooth"});
-}
-function chooseSize(key,size,btn){
-  selectedSize[key]=size;
-  btn.parentElement.querySelectorAll(".size").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-}
-function toggleWish(i,btn){
-  wishlist.has(i)?wishlist.delete(i):wishlist.add(i);
-  btn.classList.toggle("loved",wishlist.has(i));
-  document.getElementById("wishCount").textContent=wishlist.size;
-  toast(wishlist.has(i)?"Added to wishlist":"Removed from wishlist");
-}
-function addCart(type,i){
-  const item=type==="kid"?kidItems[i]:items[i];
-  const key=(type==="kid"?"k":"a")+i;
-  const fallback=type==="kid"?item[7][Math.min(1,item[7].length-1)]:"M";
-  cart.push({type,i,size:selectedSize[key]||fallback});
-  updateCart();
-  toast((type==="kid"?"✨ ":"")+item[1]+" added to your bag");
-}
-function removeCart(n){cart.splice(n,1);updateCart()}
-function cartItem(c){return c.type==="kid"?kidItems[c.i]:items[c.i]}
-function updateCart(){
-  document.getElementById("cartCount").textContent=cart.length;
-  document.getElementById("twinkleCartCount").textContent=cart.length;
-  document.getElementById("cartItems").innerHTML=cart.length?cart.map((c,n)=>{
-    const x=cartItem(c);
-    return `<div class="cart-item">
-      <img src="https://images.unsplash.com/${x[4]}?w=300">
-      <div><b>${x[1]}</b><br>
-      <small>${c.type==="kid"?"✨ Twinkle":"NERIS"} • Size ${c.size}</small>
-      <div style="margin-top:8px;font-weight:700">${money(x[2])}</div></div>
-      <button class="remove" onclick="removeCart(${n})" aria-label="Remove item">✕</button>
-    </div>`;
-  }).join(""):`<p style="color:#888;padding:34px 0;line-height:1.7">Your bag is currently empty.</p>`;
-  document.getElementById("cartTotal").textContent=
-    money(cart.reduce((total,c)=>total+cartItem(c)[2],0));
-}
-function toggleCart(open){
-  document.getElementById("cartDrawer").classList.toggle("open",open);
-  document.getElementById("overlay").classList.toggle("show",open);
-  document.body.style.overflow=open?"hidden":"";
-}
-function checkout(){
-  if(!cart.length)return toast("Your bag is empty");
-  const lines=cart.map(c=>{
-    const x=cartItem(c);
-    return `- ${c.type==="kid"?"[Twinkle] ":""}${x[1]} (Size ${c.size}) — ${money(x[2])}`;
-  });
-  const message=["Hello NERIS Clothing, I would like to order:","",...lines,"",
-    "Total: "+document.getElementById("cartTotal").textContent].join("\n");
-  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(message),"_blank");
-}
-function openModal(i){
-  modalItem=i;
-  const x=items[i];
-  document.getElementById("modalCategory").textContent=x[0]+" Collection";
-  document.getElementById("modalTitle").textContent=x[1];
-  document.getElementById("modalPrice").innerHTML=
-    `${money(x[2])}<span class="old">${money(x[3])}</span>`;
-  document.getElementById("modalFront").src=`https://images.unsplash.com/${x[4]}?w=1000`;
-  document.getElementById("modalBack").src=`https://images.unsplash.com/${x[5]}?w=1000`;
-  document.getElementById("modalBack").style.opacity=0;
-  document.getElementById("modalSizes").innerHTML=["S","M","L","XL"].map(s=>
-    `<button class="size ${(selectedSize["a"+i]||"M")===s?"active":""}"
-      onclick="chooseSize('a${i}','${s}',this)">${s}</button>`).join("");
-  document.getElementById("modalAdd").onclick=()=>{
-    addCart("adult",i);closeModal();toggleCart(true);
-  };
-  document.getElementById("modal").classList.add("open");
-  document.body.style.overflow="hidden";
-}
-function closeModal(){
-  document.getElementById("modal").classList.remove("open");
-  document.body.style.overflow="";
-}
-(()=>{
-  const media=document.getElementById("modalMedia");
-  let down=false,startX=0;
-  media.addEventListener("pointerdown",e=>{down=true;startX=e.clientX;media.setPointerCapture(e.pointerId)});
-  media.addEventListener("pointermove",e=>{
-    if(!down)return;
-    const progress=Math.min(1,Math.abs(e.clientX-startX)/180);
-    document.getElementById("modalBack").style.opacity=progress;
-  });
-  media.addEventListener("pointerup",e=>{
-    down=false;
-    document.getElementById("modalBack").style.opacity=
-      Math.abs(e.clientX-startX)>90?1:0;
-  });
-})();
-function subscribe(e){
-  e.preventDefault();
-  toast("Thank you for joining the NERIS list");
-  document.getElementById("email").value="";
-}
-let toastTimer;
-function toast(message){
-  const el=document.getElementById("toast");
-  el.textContent=message;el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>el.classList.remove("show"),2400);
-}
-let heroIndex=0;
-setInterval(()=>{
-  const slides=document.querySelectorAll("#heroMedia img");
-  if(!slides.length)return;
-  slides[heroIndex].classList.remove("active");
-  heroIndex=(heroIndex+1)%slides.length;
-  slides[heroIndex].classList.add("active");
-},5000);
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting)entry.target.classList.add("visible");
-}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){closeModal();toggleCart(false)}
-});
-render();renderKids();updateCart();
-
-/* Snow */
-const snowCanvas=document.getElementById("snow");
-const snowCtx=snowCanvas.getContext("2d");
-let snowW,snowH,snowFlakes=[];
-function resizeSnow(){
-  snowW=snowCanvas.width=innerWidth;
-  snowH=snowCanvas.height=innerHeight;
-  const count=Math.min(220,Math.floor(snowW/6));
-  snowFlakes=Array.from({length:count},()=>({
-    x:Math.random()*snowW,
-    y:Math.random()*snowH,
-    r:1+Math.random()*3.2,
-    speed:.6+Math.random()*1.8,
-    drift:Math.random()*2-1,
-    phase:Math.random()*Math.PI*2,
-    opacity:.45+Math.random()*.55
-  }));
-}
-function drawSnow(){
-  snowCtx.clearRect(0,0,snowW,snowH);
-  snowFlakes.forEach(f=>{
-    f.y+=f.speed;
-    f.phase+=.012;
-    f.x+=Math.sin(f.phase)*.7+f.drift*.25;
-    if(f.y>snowH+6){f.y=-6;f.x=Math.random()*snowW}
-    if(f.x>snowW+6)f.x=-6;
-    if(f.x<-6)f.x=snowW+6;
-    snowCtx.beginPath();
-    snowCtx.arc(f.x,f.y,f.r,0,Math.PI*2);
-    snowCtx.fillStyle=`rgba(255,255,255,${f.opacity})`;
-    snowCtx.shadowColor="rgba(180,200,220,.9)";
-    snowCtx.shadowBlur=6;
-    snowCtx.fill();
-  });
-  requestAnimationFrame(drawSnow);
-}
-addEventListener("resize",resizeSnow);
-resizeSnow();
-drawSnow();
-</script>
-</body>
-</html>
+<div class="topbar" id="topbar">Islandwide delivery • Cash on delivery</div>
+<header><div class="nav">
+<a class="logo" href="#">neris<span>.</span><small>CLOTHING</small></a>
+<nav class="menu">
+<a onclick="filterCat('all')">Shop All</a>
+<a onclick="filterCat('men')">Men</a>
+<a onclick="filterCat('women')">Women</a>
+<a onclick="openTwinkle()">Twinkle Kids</a>
+</nav>
+<form class="header-search" onsubmit="event.preventDefault();document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+<input id="headerSearch" placeholder="Search dress, shirt, denim..." oninput="syncSearch(this.value)">
+<button>🔍</button></form>
+<button class="icon-btn" onclick="toast('Wishlist: '+wishlist.size+' item(s)')">♡<span class="count" id="wishCount">0</span></button>
+<button class="icon-btn" onclick="toggleCart(true)">🛍<span class="count" id="cartCount">0</span></button>
+</div></header>
+<div class="marquee" id="marqueeBox"><div class="marquee-track" id="marquee"></div></div>
+<section class="hero">
+<div class="hero-copy">
+<div class="eyebrow" id="heroEyebrow">New Season Collection</div>
+<h1 id="heroTitle">Style for every moment.</h1>
+<p id="heroText">Premium fashion for men and women, plus Twinkle for kids.</p>
+<div class="hero-actions">
+<a class="btn" href="#shop" id="heroButton">Shop Collection →</a>
+<a class="btn light" href="#categories">Explore Categories</a>
+</div></div>
+<div class="hero-media" id="heroMedia"></div>
+</section>
+<section class="section" id="categories">
+<div class="section-head"><h2>Shop by category</h2><p id="categoryText">Collections for
