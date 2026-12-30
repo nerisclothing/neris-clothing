@@ -88,7 +88,7 @@ body.motion-off *{animation:none!important;transition:none!important}
 .feature{border-left:1px solid #333;padding-left:22px}.feature b{font-family:"Playfair Display",serif;font-size:24px;display:block;margin-bottom:8px}.feature p{color:#aaa;line-height:1.65;font-size:14px}
 footer{background:#0d0d0d;color:#fff}.footer-inner{max-width:1280px;margin:auto;padding:64px 24px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:42px}
 footer p,footer a{color:#aaa;line-height:1.9;font-size:14px;display:block;cursor:pointer}
-.copyright{border-top:1px solid #262626;text-align:center;color:#777;padding:22px;font-size:13px}
+.copyright{border-top:1px solid #262626;text-align:center;color:#777;padding:22px;font-size:13px;line-height:1.9}
 .drawer{position:fixed;top:0;right:-440px;width:min(94vw,420px);height:100dvh;background:#fff;z-index:400;padding:30px;transition:right .55s;overflow:auto}
 .drawer.open{right:0}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:350;opacity:0;visibility:hidden;transition:.4s}.overlay.show{opacity:1;visibility:visible}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #eee}
@@ -121,7 +121,7 @@ footer p,footer a{color:#aaa;line-height:1.9;font-size:14px;display:block;cursor
 .twinkle-grid{max-width:1240px;margin:auto;padding:38px 24px 90px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
 .kid-card{background:rgba(255,255,255,.94);border-radius:28px;padding:14px;box-shadow:0 22px 45px rgba(120,80,120,.14);animation:fadeUp .7s both;transition:.35s}
 .kid-card:hover{transform:translateY(-9px) rotate(-1deg)}
-.kid-media{position:relative;aspect-ratio:3/3.6;overflow:hidden;border-radius:21px;background:#ffeef6}
+.kid-media{position:relative;aspect-ratio:3/3.6;overflow:hidden;border-radius:21px;background:#ffeef6;cursor:pointer}
 .kid-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.6s}.kid-media img.back{opacity:0}
 .kid-card:hover img.front{opacity:0}.kid-card:hover img.back{opacity:1}
 .kid-badge{position:absolute;top:12px;left:12px;z-index:3;background:#ffb703;font-size:12px;font-weight:800;padding:7px 12px;border-radius:20px}
@@ -197,7 +197,7 @@ footer p,footer a{color:#aaa;line-height:1.9;font-size:14px;display:block;cursor
 <div><h4>Shop</h4><a onclick="filterCat('men')">Men</a><a onclick="filterCat('women')">Women</a><a onclick="openTwinkle()">Twinkle Kids</a></div>
 <div><h4>Contact</h4><p>WhatsApp<br><span id="phoneText">+94 74 351 0146</span></p>
 <p>Email<br><span id="emailText">hello@nerisclothing.lk</span></p><p id="addressText">Sri Lanka</p></div>
-</div><div class="copyright" id="footerText">© 2026 NERIS Clothing. All rights reserved.</div></footer>
+</div><div class="copyright"><span id="footerText">©️ 2026 NERIS Clothing. All rights reserved.</span><br>Developed by <b style="color:#fff">Lakdinu Nethika</b></div></footer>
 </div>
 <div id="twinkleWorld">
 <div class="twinkle-nav">
@@ -254,7 +254,7 @@ kidsImage:"https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=1000",
 themeColor:"#b3001b",backgroundColor:"#f6f1ea",effect:"snow",motion:"ON",
 motionSpeed:"normal",heroMotion:"zoom",textMotion:"fade-up",
 whatsapp:"94743510146",phone:"+94 74 351 0146",email:"hello@nerisclothing.lk",
-address:"Sri Lanka",footerText:"© 2026 NERIS Clothing. All rights reserved.",
+address:"Sri Lanka",footerText:"©️ 2026 NERIS Clothing. All rights reserved.",
 kidsTitle:"Welcome to the Twinkle World! 🌈",
 kidsText:"Soft, colourful and comfy clothes for little stars."};
 let items=[],kidItems=[];
@@ -355,7 +355,7 @@ function renderKids(){
   $("kidProducts").innerHTML=list.length?list.map((o,n)=>{
     const x=o.x,i=o.i,sel=selectedSize["k"+i]||x.sizes[1]||x.sizes[0];
     return `<article class="kid-card" style="animation-delay:${n*.07}s">
-    <div class="kid-media"><img class="front" src="${x.image1}"><img class="back" src="${x.image2}">
+    <div class="kid-media" onclick="openKidModal(${i})"><img class="front" src="${x.image1}"><img class="back" src="${x.image2}">
     ${x.badge?`<span class="kid-badge">${x.badge}</span>`:""}</div>
     <div class="kid-info"><small>${x.category} • Twinkle</small><h3>${x.name}</h3>
     <div class="price">${money(x.price)}${x.oldPrice?`<span class="old">${money(x.oldPrice)}</span>`:""}</div>
@@ -363,7 +363,8 @@ function renderKids(){
     <button class="kid-add" onclick="addCart('kid',${i})">Add to Bag 🛍</button>
     </div></article>`}).join("")
   :`<div class="empty">No kids items found 🌈</div>`;
-}function filterCat(cat,scroll=true){
+}
+function filterCat(cat,scroll=true){
   currentCat=cat;
   $("shopTitle").textContent={all:"Latest arrivals",men:"Men collection",women:"Women collection"}[cat];
   document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===cat));
@@ -430,6 +431,21 @@ function openModal(i){
   $("modalSizes").innerHTML=x.sizes.map(s=>
     `<button class="size ${sel===s?"active":""}" onclick="chooseSize('a${i}','${s}',this)">${s}</button>`).join("");
   $("modalAdd").onclick=()=>{addCart("adult",i);closeModal();toggleCart(true)};
+  $("modal").classList.add("open");
+}
+function openKidModal(i){
+  const x=kidItems[i];
+  $("modalImg").src=x.image1;
+  $("modalThumbs").innerHTML=x.images.map((src,n)=>
+    `<img src="${src}" class="${n===0?"active":""}" onclick="document.getElementById('modalImg').src='${src}';this.parentElement.querySelectorAll('img').forEach(t=>t.classList.remove('active'));this.classList.add('active')">`).join("");
+  $("modalCategory").textContent="✨ Twinkle • "+x.category;
+  $("modalTitle").textContent=x.name;
+  $("modalPrice").innerHTML=money(x.price)+(x.oldPrice?`<span class="old">${money(x.oldPrice)}</span>`:"");
+  $("modalDesc").textContent=x.description||"Soft, colourful and comfy for little stars.";
+  const sel=selectedSize["k"+i]||x.sizes[1]||x.sizes[0];
+  $("modalSizes").innerHTML=x.sizes.map(s=>
+    `<button class="size ${sel===s?"active":""}" onclick="chooseSize('k${i}','${s}',this)">${s}</button>`).join("");
+  $("modalAdd").onclick=()=>{addCart("kid",i);closeModal();toggleCart(true)};
   $("modal").classList.add("open");
 }
 function closeModal(){$("modal").classList.remove("open")}
