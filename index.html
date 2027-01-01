@@ -875,6 +875,8 @@ body.twinkle-open .drawer{z-index:9998}
   .tk-sizes{margin-bottom:14px;gap:7px}
   .tk-size{min-width:34px;padding:7px 11px}
 }
+body.kid-motion-off #tkHero{display:none!important}
+body.runway-off runway-section{display:none!important}
 
 </style>
 </head>
@@ -1332,6 +1334,8 @@ function applySettings(){
   const speed={slow:.55,normal:1,fast:1.8}[(S.motionSpeed||"normal").toLowerCase().trim()]||1;
   document.documentElement.style.setProperty("--speed",speed);
   document.body.classList.toggle("motion-off",(S.motion||"ON").toUpperCase().trim()==="OFF");
+  document.body.classList.toggle("kid-motion-off",String(S.kidMotion||S.kidMotionPopup||"ON").toUpperCase().trim()==="OFF");
+  document.body.classList.toggle("runway-off",String(S.runway||S.runwaySection||"ON").toUpperCase().trim()==="OFF");
   document.body.dataset.heroMotion=(S.heroMotion||"zoom").toLowerCase().trim().replace(/\s+/g,"-");
   document.body.dataset.textMotion=(S.textMotion||"fade-up").toLowerCase().trim().replace(/\s+/g,"-");
   ["topbarText","heroEyebrow","heroText","heroButton","phoneText","emailText",
