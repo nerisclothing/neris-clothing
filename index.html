@@ -1277,11 +1277,17 @@ function kidVisible(x){
   if(/(out of stock|sold out)/.test(stock.toLowerCase()))return false;
   return true;
 }
+function fixImg(u){
+  u=String(u||"").trim();if(!u)return "";
+  const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  if(m)return "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1000";
+  return u;
+}
 function mapProduct(r){
   const get=(...keys)=>{for(const k of keys){
     const f=Object.keys(r).find(x=>x.toLowerCase().trim()===k);
     if(f&&r[f]!=="")return r[f]}return ""};
-  const images=[get("image1"),get("image2"),get("image3"),get("image4"),get("image5")].filter(Boolean);
+  const images=[get("image1"),get("image2"),get("image3"),get("image4"),get("image5")].map(fixImg).filter(Boolean);
   return{category:String(get("category")||"").toLowerCase().trim(),
   name:get("name"),price:Number(String(get("price")).replace(/[^0-9.]/g,""))||0,
   oldPrice:Number(String(get("oldprice","old price")).replace(/[^0-9.]/g,""))||0,
@@ -1660,6 +1666,7 @@ loadSheet();
 fetchSheet("KidMotion").then(kidMotion=>{
   kidMotionItems=(Array.isArray(kidMotion)?kidMotion:[]).map(r=>{
     const x=mapProduct(r);
+    x.images=(x.images||[]).filter(u=>String(u).indexOf('muse.ai/files/')<0);x.image1=x.images[0]||'';
     const raw=(...keys)=>{for(const k of keys){
       const f=Object.keys(r).find(y=>y.toLowerCase().trim()===k);
       if(f&&r[f]!=="")return r[f]}return ""};
@@ -3643,7 +3650,18 @@ function build(){
   $id('tkLabL').textContent='Twinkle Kids — '+N+(N===1?' piece':' pieces');
   try{if(typeof S!=='undefined'&&S.kidsText)$id('tkVert').textContent=S.kidsText}catch(_){}
   data.forEach((x,i)=>{
-    if(x.image1&&!x.sprite){const pre=new Image();pre.src=x.image1}
+    if(x.image1&&!x.sprite&&x.image1.indexOf('data:')!==0){
+      const pre=new Image();
+      pre.onerror=()=>{const t=TEMPLATE_ITEMS[i];if(!t)return;
+        x.images=t.images? t.images.slice():[];x.image1=t.image1;x.sprite=t.sprite?{...t.sprite}:null;
+        const a=el.querySelector('.tk-art');if(!a)return;
+        a.style.backgroundImage=bg(x.image1);
+        a.classList.toggle('tk-sprite',!!x.sprite);
+        if(x.sprite)a.style.backgroundPosition=spritePos(x.sprite.col,x.sprite.row);
+        if(x.templateId==='neris-polo')a.classList.add('tk-cutout');
+      };
+      pre.src=x.image1;
+    }
     const el=document.createElement('div');el.className='tk-item'+((x.image1||x.sprite)?'':' tk-noimg');
     el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label',x.name);
     el.innerHTML='<div class="tk-art"></div><div class="tk-art2"></div>';
